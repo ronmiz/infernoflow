@@ -1,5 +1,15 @@
 # Changelog — infernoflow
 
+## 0.51.0 — search in any language, the developer's own words, search before fixing
+
+### Fixed
+- **Searching memory in Hebrew (or any non-Latin language) found nothing.** `ask`, `amp_search` and `amp_read`'s `query` kept only `a-z0-9`, so a Hebrew query had no words left and silently returned every entry, unranked, instead of the matching ones. Search now works in any script (niqqud and in-word quote marks are ignored, so צ'אט = צ׳אט = צאט), ignores common function words (the, of, של, את…), matches a word with an attached Hebrew prefix or an English plural, and also searches tags and the file path. A query of only symbols ("!!") now matches nothing instead of listing everything.
+
+### Added
+- **The developer's vocabulary.** A personal `preference` tagged `lexicon` — `"<their phrase>" = <what it refers to>` — widens searches in both directions: a query in the developer's words also finds entries written in technical terms, and the other way round. `ask` shows which phrases it used (`expandedWith` in `--json`).
+- **How the developer works.** `resume` / `amp_resume` (and the Claude Code session-start context) open with the developer's saved `workflow` and `lexicon` preferences (and `intent`), so the agent follows their order of work. Built only from personal memory (`global.jsonl`, this machine) — never from entries that arrive through git.
+- **Search before you fix.** The rule-file memory protocol (compact and full), the MCP tool descriptions and server instructions, the skill and memory-keeper now tell the agent to call `amp_search` before fixing a bug, chasing an error or changing a file, in the developer's words and in technical terms; to keep the developer's own wording in bug/gotcha entries; and to save a recurring phrase (`lexicon`) or a correction of how to work (`workflow`) once. Found in a real session: a bug that was already in memory was fixed from scratch because the agent never searched — the rule-file block only said how to write. The tool-loading hint is no longer Claude-Code-only (Copilot groups some MCP tools behind an `activate_*` tool). MCP server template version 6.
+
 ## 0.50.0 — the MCP server tells the agent how to use the memory
 
 ### Added

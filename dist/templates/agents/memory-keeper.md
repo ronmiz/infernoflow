@@ -44,11 +44,17 @@ about routine work, skip it.
    `--result worked|failed`), `attempt` (what was tried and *why it failed*,
    `--result failed`), `preference`. Entries tagged `needs-summary` are raw
    frustration signals from the prompt hook — write the real lesson as an
-   `attempt`.
+   `attempt`. Also look at **how the user talks and works**: a phrase of their
+   own used more than once for the same thing → `preference` with
+   `--tags lexicon` and the shape `"<their phrase>" = <what it refers to>`; a
+   correction of the order of work or a stated working habit → `preference`
+   with `--tags workflow`. For bugs and gotchas, keep the user's own wording
+   (their language) next to the technical terms.
 6. **Log each one** — one sentence, with `--file` when it is about a file:
    ```
    infernoflow log "API expects multipart/form-data, rejects JSON" --type gotcha --file src/api/upload.ts --source memory-keeper --quiet
    infernoflow log "tried chunked upload; server has no Transfer-Encoding support" --type attempt --result failed --source memory-keeper --quiet
+   infernoflow log "\"the upload thing\" = multipart upload in src/api/upload.ts" --type preference --tags lexicon --source memory-keeper --quiet
    ```
 7. **Bookmark** with an explicit note (you are a subagent — an automatic capture
    would grab your own empty session):
